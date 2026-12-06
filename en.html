@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minji | Brand Designer</title>
+  <meta name="description" content="Logo, branding and web page design for small businesses by brand designer Minji.">
+
+  <!-- 글꼴 (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Nanum+Gothic:wght@400;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       ① 색상·글꼴 — 여기 값만 바꾸면 전체가 바뀝니다
+       ============================================ */
+    :root {
+      --bg:      #f7f5f0;   /* 오프화이트 바탕 */
+      --ink:     #26252a;   /* 짙은 차콜 글자 */
+      --muted:   #6a6870;   /* 보조 글자 */
+      --line:    #d9d5cc;   /* 1px 구분선 */
+      --accent:  #6b4fc0;   /* 포인트 컬러 (보라) — 한 가지만 사용 */
+
+      /* 영문은 앞 글꼴, 한글은 Nanum Gothic으로 표시됩니다 */
+      --font-title: "Playfair Display", "Nanum Gothic", serif;   /* 제목 */
+      --font-sub:   "IM Fell English", "Nanum Gothic", serif;    /* 부제목 */
+      --font-body:  "Nanum Gothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+      --gutter: clamp(20px, 5vw, 72px);  /* 화면 좌우 여백 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: auto; }
+
+    h1, h2 { font-family: var(--font-title); font-weight: 700; line-height: 1.2; }
+    .sub   { font-family: var(--font-sub); color: var(--muted); }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* 짧은 포인트 막대 + 섹션 번호 */
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    .label::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* 버튼: 그림자·둥근 모서리 없이 선과 면만 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent); }
+    .btn-line {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    .btn-line:hover { background: var(--ink); color: var(--bg); }
+
+    /* ---------- 상단 바 ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .logo span { color: var(--accent); }
+
+    .bar-right { display: flex; align-items: center; gap: 22px; }
+
+    /* 언어 전환: 지구본 아이콘 + 바꿀 언어 */
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .lang svg { width: 17px; height: 17px; }
+    .lang:hover { color: var(--accent); }
+
+    /* 오른쪽 위 문의하기 (강조) */
+    .bar-cta {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 18px;
+    }
+    .bar-cta:hover { background: var(--ink); }
+
+    /* ☰ 메뉴 아이콘 (자바스크립트 없이 체크박스로 열고 닫음) */
+    #menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: -8px;
+    }
+    .menu-btn svg { width: 24px; height: 24px; }
+    .menu-btn .icon-close { display: none; }
+    #menu-toggle:checked ~ .bar .icon-open  { display: none; }
+    #menu-toggle:checked ~ .bar .icon-close { display: block; }
+    #menu-toggle:focus-visible ~ .bar .menu-btn { outline: 2px solid var(--accent); }
+
+    .menu-panel {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 12px 0 28px;
+    }
+    #menu-toggle:checked ~ .menu-panel { display: block; }
+    .menu-panel a {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+    }
+    .menu-panel a span { font-family: var(--font-body); font-size: 0.8rem; color: var(--muted); align-self: center; }
+    .menu-panel a:hover { color: var(--accent); }
+
+    /* ---------- 공통: 좌우 2단 분할 ---------- */
+    section { border-bottom: 1px solid var(--line); }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;   /* 모바일: 1열 */
+      gap: 40px;
+      padding-top: 88px;      /* 위아래 여백만 (좌우는 .wrap 여백 유지) */
+      padding-bottom: 88px;
+    }
+
+    /* ---------- ② 소개 ---------- */
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero .sub {
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      line-height: 1.9;
+      max-width: 34em;
+      margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* 프로필 사진 */
+    .profile img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .profile figcaption {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    .profile figcaption strong { font-family: var(--font-title); font-size: 1.1rem; }
+    .profile figcaption span { color: var(--muted); }
+
+    /* ---------- 섹션 머리 (왼쪽 단) ---------- */
+    .head h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 20px; }
+    .head .sub { font-size: 1.15rem; max-width: 22em; }
+
+    /* ---------- ③ 서비스 ---------- */
+    .service {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+    .service:last-child { border-bottom: 1px solid var(--line); }
+    .service img { aspect-ratio: 3 / 2; object-fit: cover; }
+    .service .num { font-size: 0.8rem; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+    .service h3 { font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; margin: 4px 0 8px; }
+    .service p { color: var(--muted); }
+
+    /* ---------- ④ 가격 ---------- */
+    .price-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 8px 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .price-row:last-child { border-bottom: 1px solid var(--line); }
+    .price-row h3 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; }
+    .price-row .price { font-family: var(--font-title); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; }
+    .price-row .price small { font-family: var(--font-body); font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-right: 4px; }
+    .price-row .ask { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+    .price-row .ask:hover { color: var(--accent); }
+    /* 추천 항목: 위쪽 짧은 포인트 막대 */
+    .price-row.featured::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    /* ---------- ⑤ 문의하기 ---------- */
+    .contact h2 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); margin-bottom: 24px; }
+    .contact .sub { font-size: 1.2rem; }
+    .contact-right { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 28px; }
+    .email-big {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 8px;
+      word-break: break-all;
+    }
+    .email-big:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer { padding: 32px 0 48px; font-size: 0.85rem; color: var(--muted); }
+
+    /* ============================================
+       ⑥ PC·태블릿 (768px 이상): 좌우 2단 분할
+       ============================================ */
+    @media (min-width: 768px) {
+      .split {
+        grid-template-columns: 5fr 7fr;
+        gap: 48px clamp(40px, 6vw, 96px);
+        padding-top: 120px;
+        padding-bottom: 120px;
+      }
+      .hero .split { grid-template-columns: 7fr 5fr; align-items: end; }
+      .head { position: sticky; top: 108px; align-self: start; }
+      .price-row { grid-template-columns: 1fr auto auto; }
+      .price-row .ask { grid-column: auto; }
+      .contact .split { align-items: end; }
+    }
+
+    /* 넓은 PC (1100px 이상): 서비스 사진과 설명을 나란히 */
+    @media (min-width: 1100px) {
+      .service { grid-template-columns: 2fr 3fr; gap: 28px; align-items: start; }
+    }
+
+    /* 모바일(767px 이하): 상단 바를 가볍게 */
+    @media (max-width: 767px) {
+      .bar-cta { display: none; }        /* 문의하기는 첫 화면 버튼과 ☰ 메뉴에 있음 */
+      .bar-right { gap: 14px; }
+      .split { padding-top: 64px; padding-bottom: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 바 -->
+  <header>
+    <div class="wrap">
+      <input type="checkbox" id="menu-toggle" aria-label="Open menu">
+      <div class="bar">
+        <a href="#about" class="logo">Minji<span>.</span>design</a>
+        <div class="bar-right">
+          <a href="index.html" class="lang" lang="ko" hreflang="ko">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg>
+            한국어
+          </a>
+          <a href="#contact" class="bar-cta">Contact</a>
+          <label for="menu-toggle" class="menu-btn" aria-label="Menu">
+            <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </label>
+        </div>
+      </div>
+      <nav class="menu-panel">
+        <a href="#about">About <span>01</span></a>
+        <a href="#services">Services <span>02</span></a>
+        <a href="#pricing">Pricing <span>03</span></a>
+        <a href="#contact">Contact <span>04</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ② 소개 -->
+    <section class="hero" id="about">
+      <div class="wrap split">
+        <div>
+          <p class="label">01 About</p>
+          <h1>Give your shop a face —<br>starting with a <em>logo</em></h1>
+          <p class="sub">Hi, I'm Minji, a brand designer.<br>
+             I work with small business owners who need a logo to create a design that truly fits their shop.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Get in touch <span aria-hidden="true">→</span></a>
+            <a href="#pricing" class="btn btn-line">See pricing</a>
+          </div>
+        </div>
+
+        <!-- Profile photo: replace images/profile.jpg with your own photo (keep the file name) -->
+        <figure class="profile">
+          <img src="images/profile.jpg"
+               alt="Brand designer Minji at work" width="1200" height="800">
+          <figcaption><strong>Minji</strong><span>Brand Designer</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ③ 서비스 -->
+    <section id="services">
+      <div class="wrap split">
+        <div class="head">
+          <p class="label">02 Services</p>
+          <h2>What I can<br>design for you</h2>
+          <p class="sub">Pick just the services you need.</p>
+        </div>
+
+        <div>
+          <article class="service">
+            <img src="images/service-logo.jpg"
+                 alt="Sketching letterforms in pencil on tracing paper" width="1200" height="800" loading="lazy">
+            <div>
+              <span class="num">01</span>
+              <h3>Logo Design</h3>
+              <p><!-- Describe your logo service here (e.g. number of drafts, revisions) --></p>
+            </div>
+          </article>
+          <article class="service">
+            <img src="images/service-branding.jpg"
+                 alt="A desk with color samples and pencils" width="1200" height="800" loading="lazy">
+            <div>
+              <span class="num">02</span>
+              <h3>Branding Package</h3>
+              <p><!-- List what the package includes --></p>
+            </div>
+          </article>
+          <article class="service">
+            <img src="images/service-web.jpg"
+                 alt="A hand-drawn website wireframe on grid paper" width="1200" height="800" loading="lazy">
+            <div>
+              <span class="num">03</span>
+              <h3>Web Page Design</h3>
+              <p><!-- Describe the scope of web page work --></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 가격 -->
+    <section id="pricing">
+      <div class="wrap split">
+        <div class="head">
+          <p class="label">03 Pricing</p>
+          <h2>Pricing</h2>
+          <p class="sub">Get in touch and I'll walk you through the details of each project.</p>
+        </div>
+
+        <div>
+          <div class="price-row">
+            <h3>Logo</h3>
+            <div class="price"><small>₩</small>150,000</div>
+            <a href="#contact" class="ask">Get in touch →</a>
+          </div>
+          <div class="price-row featured">
+            <h3>Branding Package</h3>
+            <div class="price"><small>₩</small>350,000</div>
+            <a href="#contact" class="ask">Get in touch →</a>
+          </div>
+          <div class="price-row">
+            <h3>Web Page</h3>
+            <div class="price"><small>₩</small>500,000</div>
+            <a href="#contact" class="ask">Get in touch →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 문의하기 -->
+    <section class="contact" id="contact">
+      <div class="wrap split">
+        <div>
+          <p class="label">04 Contact</p>
+          <h2>Feel free<br>to reach out</h2>
+          <p class="sub">Tell me about your shop and the design you need.</p>
+        </div>
+        <div class="contact-right">
+          <a href="mailto:hello@example.com" class="email-big">hello@example.com</a>
+          <a href="mailto:hello@example.com?subject=Design%20inquiry" class="btn">Send an email <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© Minji · Brand Designer</div>
+  </footer>
+
+</body>
+</html>
